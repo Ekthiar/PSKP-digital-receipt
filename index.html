@@ -81,7 +81,7 @@ if(await put('receipts',no,r)){show(r);say('রশিদ তৈরি ও সে
 async function show(r){current=r;$('out').hidden=false;await Promise.all([document.fonts.load("400 30px 'Hind Siliguri'",'ক'),document.fonts.load("700 40px 'Hind Siliguri'",'ক')]).catch(()=>{});
 const c=$('cv').getContext('2d'),g='#235a38';c.fillStyle='#fff';c.fillRect(0,0,1000,1080);c.strokeStyle=g;c.lineWidth=8;c.strokeRect(16,16,968,1048);c.drawImage($('logo'),420,40,160,160);
 const t=(s,x,y,z=30,a='left',col='#15261b',b=400,w=880)=>{c.font=b+' '+z+"px 'Hind Siliguri',sans-serif";c.fillStyle=col;c.textAlign=a;c.fillText(s,x,y,w)};
-t('পূর্বকুল সমাজকল্যাণ পরিষদ',500,250,46,'center',g,700);t('রংগি কালের পূর্বকুল, মগনামা, পেকুয়া',500,283,23,'center');t('মোবাইল: 01641305098 | ইমেইল: purbakul.skp@gmail.com',500,312,23,'center');t('অনুদান রশিদ',500,350,30,'center',g,700);
+t('পূর্বকুল সমাজকল্যাণ পরিষদ',500,250,46,'center',g,700);t('রংগী খালের পূর্বকুল, মগনামা, পেকুয়া, কক্সবাজার',500,283,23,'center');t('মোবাইল: 01641305098 | ইমেইল: purbakul.skp@gmail.com',500,312,23,'center');t('অনুদান রশিদ',500,350,30,'center',g,700);
 [['রশিদ নং',r.no],['তারিখ',new Date(r.date?r.date+'T00:00':r.at).toLocaleDateString('bn-BD')],['সদস্য আইডি',r.mid],['সদস্যের নাম',r.name]].forEach(([a,b],n)=>{t(a,60,398+n*47);t(b,940,398+n*47,30,'right','#15261b',600,620)});
 c.fillStyle=g;c.fillRect(60,560,880,60);t('বিবরণ',80,600,30,'left','#fff',600);t('টাকা',920,600,30,'right','#fff',600);
 [['মাসিক অনুদান',r.md,r.ma],['বিশেষ অনুদান',r.sd,r.sa]].forEach(([a,d,v],n)=>{const y=665+n*90;t(a,80,y,30,'left','#15261b',600);t(d||'—',80,y+34,24,'left','#5d7064',400,620);t(v?'৳'+bn(v):'—',920,y+15,32,'right')});
